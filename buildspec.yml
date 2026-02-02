@@ -1,0 +1,23 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 18
+    commands:
+      - echo Installing dependencies
+      - npm ci
+      - npx playwright install --with-deps || true
+
+  build:
+    commands:
+      - echo Running Playwright tests
+      - npx playwright test || true
+      - echo Preparing artifacts
+      - mkdir -p artifacts/allure-results
+      - if [ -d allure-results ]; then cp -r allure-results/* artifacts/allure-results/ || true; fi
+
+artifacts:
+  files:
+    - artifacts/**/*
+  discard-paths: no

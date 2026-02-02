@@ -1,0 +1,17 @@
+{
+  "name": "playwright-with-allure",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "allure:generate": "npx allure generate allure-results -o allure-report --clean",
+    "allure:open": "npx allure open allure-report",
+    "ci": "npm run test && npm run allure:generate"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "allure-playwright": "^2.0.0",
+    "allure-commandline": "^2.13.8"
+  }
+}
